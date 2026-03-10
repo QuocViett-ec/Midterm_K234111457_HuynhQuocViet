@@ -1,0 +1,38 @@
+<div class="shop-container">
+  <div class="shop-header">
+    <h2>Sản Phẩm</h2>
+    <!-- Q8: Search by price -->
+    <div class="search-bar">
+      <span>Lọc giá:</span>
+      <input type="number" [(ngModel)]="minPrice" placeholder="Từ (VNĐ)" />
+      <span>—</span>
+      <input type="number" [(ngModel)]="maxPrice" placeholder="Đến (VNĐ)" />
+      <button class="btn-search" (click)="search()">Lọc</button>
+      <button class="btn-reset" (click)="resetSearch()">✕</button>
+    </div>
+  </div>
+
+  <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+
+  <div class="product-grid">
+    <div class="product-card" *ngFor="let p of products">
+      <div class="img-wrap">
+        <img [src]="p.Image || 'assets/products/test.jpg'" [alt]="p.ProductName" />
+      </div>
+      <div class="card-body">
+        <h3>{{ p.ProductName }}</h3>
+        <div class="meta">{{ p.MadeBy }}</div>
+        <div class="price">{{ p.Price | currency: 'VND' : 'symbol' : '1.0-0' }}</div>
+        <div class="qty-row">
+          <label>Số lượng:</label>
+          <input type="number" [(ngModel)]="qtyMap[p._id!]" min="1" max="99" />
+        </div>
+        <button class="btn-add" (click)="addToCart(p)">Thêm vào giỏ</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="products.length === 0 && !errorMsg" class="empty">
+    Không tìm thấy sản phẩm phù hợp.
+  </div>
+</div>

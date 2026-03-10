@@ -1,0 +1,79 @@
+<div class="admin-container">
+  <div class="admin-header">
+    <h2>Quản Lý Sản Phẩm (Admin)</h2>
+    <button class="btn-add" (click)="openAdd()">+ Thêm Sản Phẩm</button>
+  </div>
+
+  <div *ngIf="msg" [class]="isError ? 'alert alert-error' : 'alert alert-success'">{{ msg }}</div>
+
+  <!-- Form thêm / sửa -->
+  <div *ngIf="showForm" class="form-overlay">
+    <div class="form-card">
+      <h3>{{ isEditing ? 'Sửa Sản Phẩm' : 'Thêm Sản Phẩm Mới' }}</h3>
+      <div class="form-grid">
+        <label>Tên sản phẩm *</label>
+        <input [(ngModel)]="form.ProductName" placeholder="Tên sản phẩm" />
+
+        <label>Giá (VNĐ) *</label>
+        <input type="number" [(ngModel)]="form.Price" placeholder="Giá" min="0" />
+
+        <label>Hãng sản xuất</label>
+        <input [(ngModel)]="form.MadeBy" placeholder="Hãng sản xuất" />
+
+        <label>Hình ảnh</label>
+        <select [(ngModel)]="form.Image">
+          <option *ngFor="let img of imageOptions" [value]="img">{{ img | slice: 16 }}</option>
+        </select>
+
+        <label>Danh mục</label>
+        <select [(ngModel)]="form.CategoryId">
+          <option value="">-- Chọn danh mục --</option>
+          <option *ngFor="let c of categories" [value]="c._id">{{ c.CategoryName }}</option>
+        </select>
+      </div>
+
+      <!-- Preview hình -->
+      <div class="img-preview" *ngIf="form.Image">
+        <img [src]="form.Image" alt="preview" />
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-save" (click)="submit()">
+          {{ isEditing ? 'Lưu thay đổi' : 'Thêm mới' }}
+        </button>
+        <button class="btn-cancel" (click)="cancelForm()">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Danh sách sản phẩm -->
+  <div *ngIf="products.length === 0" class="empty">Chưa có sản phẩm nào.</div>
+
+  <table *ngIf="products.length > 0" class="product-table">
+    <thead>
+      <tr>
+        <th>Hình</th>
+        <th>Tên sản phẩm</th>
+        <th>Giá</th>
+        <th>Hãng</th>
+        <th>Danh mục</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td>
+          <img class="thumb" [src]="p.Image || 'assets/products/test.jpg'" [alt]="p.ProductName" />
+        </td>
+        <td>{{ p.ProductName }}</td>
+        <td class="price">{{ p.Price | currency: 'VND' : 'symbol' : '1.0-0' }}</td>
+        <td>{{ p.MadeBy }}</td>
+        <td>{{ getCategoryName(p.CategoryId) }}</td>
+        <td class="actions">
+          <button class="btn-edit" (click)="openEdit(p)">Sửa</button>
+          <button class="btn-del" (click)="delete(p)">Xóa</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

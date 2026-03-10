@@ -1,0 +1,19 @@
+.vip-container { max-width:700px; margin:30px auto; padding:0 20px; font-family:'Segoe UI',sans-serif; }
+h2 { color:#1a1a2e; margin-bottom:4px; font-size:1.5rem; }
+.sub { color:#aaa; font-size:.85rem; margin-bottom:20px; }
+.top-control { display:flex; align-items:center; gap:10px; margin-bottom:22px; }
+.top-control label { font-size:.9rem; color:#555; }
+.top-control input { width:65px; padding:7px 10px; border:1.5px solid #ddd; border-radius:8px; text-align:center; }
+.btn-load { background:#1a1a2e; color:white; border:none; padding:8px 16px; border-radius:8px; cursor:pointer; font-size:.88rem; }
+.error { color:#e94560; }
+.empty { text-align:center; padding:40px; color:#aaa; }
+.vip-grid { display:flex; flex-direction:column; gap:12px; }
+.vip-card { display:flex; align-items:center; gap:16px; background:#fff; border-radius:12px; padding:16px 20px; box-shadow:0 3px 12px rgba(0,0,0,.08); }
+.rank { font-size:1.4rem; font-weight:900; width:40px; text-align:center; color:#aaa; }
+.rank.gold { color:#f9c74f; }
+.rank.silver { color:#b0bec5; }
+.rank.bronze { color:#a1887f; }
+.vip-info { flex:1; }
+.name { font-weight:700; color:#1a1a2e; font-size:.98rem; }
+.email, .phone { font-size:.78rem; color:#999; }
+.spent { font-weight:800; color:#e94560; font-size:1.05rem; }

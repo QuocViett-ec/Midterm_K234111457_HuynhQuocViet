@@ -1,0 +1,33 @@
+<div class="rev-container">
+  <h2>Thống Kê Doanh Thu</h2>
+  <p class="sub">Chỉ dành cho nhân viên • Thống kê đơn hàng đã thanh toán</p>
+
+  <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+
+  <div *ngIf="data" class="stats-row">
+    <div class="stat-card total">
+      <div class="stat-label">Tổng Doanh Thu</div>
+      <div class="stat-value">{{ data.totalRevenue | currency: 'VND' : 'symbol' : '1.0-0' }}</div>
+    </div>
+    <div class="stat-card orders">
+      <div class="stat-label">Tổng Đơn Đã TT</div>
+      <div class="stat-value">{{ data.totalOrders }}</div>
+    </div>
+  </div>
+
+  <h3 *ngIf="byYearArray.length > 0">Chi Tiết Theo Năm</h3>
+  <table *ngIf="byYearArray.length > 0">
+    <thead>
+      <tr>
+        <th>Năm</th>
+        <th>Doanh Thu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of byYearArray">
+        <td>{{ row.year }}</td>
+        <td class="money">{{ row.total | currency: 'VND' : 'symbol' : '1.0-0' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

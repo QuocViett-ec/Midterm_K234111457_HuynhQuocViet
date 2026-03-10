@@ -1,0 +1,28 @@
+<div class="vip-container">
+  <h2>Khách Hàng VIP</h2>
+  <p class="sub">Top khách hàng chi tiêu nhiều nhất • Chỉ dành cho nhân viên</p>
+
+  <div class="top-control">
+    <label>Hiển thị top:</label>
+    <input type="number" [(ngModel)]="topN" min="1" max="50" />
+    <button class="btn-load" (click)="loadVip()">Cập nhật</button>
+  </div>
+
+  <div *ngIf="errorMsg" class="error">{{ errorMsg }}</div>
+
+  <div *ngIf="vipList.length === 0 && !errorMsg" class="empty">Chưa có dữ liệu VIP.</div>
+
+  <div class="vip-grid">
+    <div class="vip-card" *ngFor="let item of vipList; let i = index">
+      <div class="rank" [class.gold]="i === 0" [class.silver]="i === 1" [class.bronze]="i === 2">
+        #{{ i + 1 }}
+      </div>
+      <div class="vip-info">
+        <div class="name">{{ item.customer?.FullName || 'N/A' }}</div>
+        <div class="email">{{ item.customer?.Email }}</div>
+        <div class="phone">{{ item.customer?.Phone }}</div>
+      </div>
+      <div class="spent">{{ item.totalSpent | currency: 'VND' : 'symbol' : '1.0-0' }}</div>
+    </div>
+  </div>
+</div>

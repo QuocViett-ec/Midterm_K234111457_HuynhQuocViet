@@ -1,0 +1,50 @@
+<div class="cart-container">
+  <h2>Giỏ Hàng Của Tôi</h2>
+
+  <div *ngIf="msg" [class]="checkoutDone ? 'success-msg' : 'error-msg'">{{ msg }}</div>
+
+  <div *ngIf="items.length === 0 && !checkoutDone" class="empty">
+    Giỏ hàng đang trống. <a routerLink="/shopping">← Tiếp tục mua sắm</a>
+  </div>
+
+  <table *ngIf="items.length > 0">
+    <thead>
+      <tr>
+        <th>Sản phẩm</th>
+        <th>Đơn giá</th>
+        <th>Số lượng</th>
+        <th>Thành tiền</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of items">
+        <td class="prod-cell">
+          <img [src]="item.product.Image" [alt]="item.product.ProductName" />
+          <span>{{ item.product.ProductName }}</span>
+        </td>
+        <td>{{ item.product.Price | currency: 'VND' : 'symbol' : '1.0-0' }}</td>
+        <td>
+          <input
+            type="number"
+            [value]="item.quantity"
+            min="1"
+            max="99"
+            (change)="changeQty(item.product._id!, +$any($event).target.value)"
+          />
+        </td>
+        <td class="subtotal">
+          {{ item.product.Price * item.quantity | currency: 'VND' : 'symbol' : '1.0-0' }}
+        </td>
+        <td><button class="btn-del" (click)="remove(item.product._id!)">Xóa</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="cart-footer" *ngIf="items.length > 0">
+    <div class="total">
+      Tổng cộng: <strong>{{ total | currency: 'VND' : 'symbol' : '1.0-0' }}</strong>
+    </div>
+    <button class="btn-checkout" (click)="checkout()">Thanh Toán</button>
+  </div>
+</div>

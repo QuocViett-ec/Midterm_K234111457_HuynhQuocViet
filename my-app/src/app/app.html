@@ -1,0 +1,47 @@
+<!-- Part B: Navbar (full-width top) -->
+<nav class="navbar">
+  <div class="nav-brand">Panda Store</div>
+
+  <ul class="nav-links">
+    <li><a routerLink="/shopping" routerLinkActive="active">Shopping</a></li>
+    <li class="dropdown">
+      <a (click)="$event.preventDefault()" href="#"
+        >Cart <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span></a
+      >
+      <ul class="dropdown-menu">
+        <li><a routerLink="/cart" routerLinkActive="active">Current Cart</a></li>
+        <li *ngIf="auth.isEmployee()">
+          <a routerLink="/revenue" routerLinkActive="active">Revenue statistics</a>
+        </li>
+        <li *ngIf="auth.isEmployee()">
+          <a routerLink="/vip" routerLinkActive="active">VIP Customers</a>
+        </li>
+        <li *ngIf="auth.isEmployee()">
+          <a routerLink="/admin/products" routerLinkActive="active">Quản lý sản phẩm</a>
+        </li>
+      </ul>
+    </li>
+
+    <!-- Q13: Welcome X -->
+    <li *ngIf="!currentUser">
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+    </li>
+    <li *ngIf="currentUser" class="welcome-item">
+      <span class="welcome-text">Welcome {{ currentUser.FullName }}</span>
+      <button class="btn-logout" (click)="logout()">✕</button>
+    </li>
+  </ul>
+</nav>
+
+<!-- Body: Part A (left sidebar) + Part C (main content) -->
+<div class="body-layout">
+  <!-- Part A: Student Info (Q6) - bouncing component -->
+  <aside class="part-a">
+    <app-student-info></app-student-info>
+  </aside>
+
+  <!-- Part C: Router outlet -->
+  <main class="part-c">
+    <router-outlet></router-outlet>
+  </main>
+</div>
